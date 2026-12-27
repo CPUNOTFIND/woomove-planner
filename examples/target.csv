@@ -1,0 +1,6 @@
+ID,Type,SKU,Name,Parent,Regular price,Sale price,Stock,Attribute 1 name,Attribute 1 value(s),Attribute 1 visible,Attribute 1 global
+500,variable,BAG-100,Canvas bag,,,,,Color,"Blue, Red, Green",1,0
+501,variation,BAG-100-BLUE,Canvas bag - Blue,id:500,29.00,,11,Color,Blue,1,0
+502,variation,BAG-100-GREEN,Canvas bag - Green,BAG-100,29.00,,5,Color,Green,1,0
+700,simple,0007,Grid notebook,,13.00,,20,,,,
+101,simple,KEEP-PEN,Target-only pen,,2.50,,30,,,,

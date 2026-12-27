@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="description" content="Plan a WooCommerce product catalog move without sending any data to a server.">
+<title>WooMove Planner · Catalog migration review</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="src/core.js"></script>
+<script defer src="src/demo.js"></script>
+<script defer src="src/app.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><path d="M8 13h28l-3 11H11L8 13Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 24v9h20v-9M18 33v-7h8v7M14 10v3M30 10v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m27 7 4 3-4 3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>WooMove<span>.</span></strong><small>CATALOG PLANNER</small></div></div>
+  <div class="top-right"><span class="privacy"><span class="dot"></span> Local only · no account</span><span class="version">v0.1.0</span></div>
+</div></header>
+<main>
+<section class="hero"><div><span class="eyebrow">Catalog migration / review workspace</span><h1>Move products, <em>not mistakes.</em></h1><p>Compare two WooCommerce product exports, inspect which records will match, and keep source IDs from overwriting the wrong target listing.</p></div><div class="hero-actions"><button id="demoBtn" class="btn secondary">Load demo</button><button id="badDemoBtn" class="btn ghost">Try a broken import</button></div></section>
+<section class="workflow" aria-label="Migration workflow"><span><b>01</b> Load snapshots</span><i></i><span><b>02</b> Review identities &amp; changes</span><i></i><span><b>03</b> Export a staging plan</span></section>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<div class="snapshots">
+<section class="snapshot card"><div class="snap-icon from" aria-hidden="true">↗</div><div class="snap-main"><span class="kicker">FROM / SOURCE</span><h2 id="sourceTitle">Source catalog</h2><p id="sourceMeta">Choose a WooCommerce product CSV.</p></div><label class="btn file-btn" tabindex="0" for="sourceFile">Choose file</label><input id="sourceFile" type="file" accept=".csv,text/csv" class="visually-hidden"><button id="clearSource" type="button" class="icon-btn" title="Clear source" aria-label="Clear source">×</button></section>
+<div class="snap-arrow" aria-hidden="true">→</div>
+<section class="snapshot card"><div class="snap-icon to" aria-hidden="true">↘</div><div class="snap-main"><span class="kicker">TO / TARGET</span><h2 id="targetTitle">Target catalog</h2><p id="targetMeta">Use a complete, recent target export.</p></div><label class="btn file-btn" tabindex="0" for="targetFile">Choose file</label><input id="targetFile" type="file" accept=".csv,text/csv" class="visually-hidden"><button id="clearTarget" type="button" class="icon-btn" title="Clear target" aria-label="Clear target">×</button></section>
+</div>
+<section id="summary" class="summary" aria-label="Catalog plan summary">
+<div class="stat card"><span>Source records</span><strong id="countSource">—</strong><small>Product and variation rows</small></div>
+<div class="stat card create"><span>To create</span><strong id="countCreate">—</strong><small>New SKU identities</small></div>
+<div class="stat card update"><span>To update</span><strong id="countUpdate">—</strong><small>Selected nonblank fields</small></div>
+<div class="stat card"><span>Retain</span><strong id="countKeep">—</strong><small>Matched unchanged + target only</small></div>
+<div class="stat card danger"><span>Blocking findings</span><strong id="countBlock">—</strong><small id="reviewCount">Review findings —</small></div>
+</section>
+<div class="workgrid">
+<section class="card main-panel">
+<div class="panel-head"><div><span class="kicker">02 / REVIEW</span><h2>Migration decisions</h2><p>Exact SKU matching, explicit manual mappings, and parent-link checks.</p></div><span id="statusPill" class="pill idle">Waiting for files</span></div>
+<div class="table-controls"><div class="tabs" role="group" aria-label="Review view"><button id="tabDecisions" class="tab active" aria-pressed="true">Products</button><button id="tabIssues" class="tab" aria-pressed="false">Findings <span id="issueCount">0</span></button><button id="tabRetained" class="tab" aria-pressed="false">Target only</button></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search SKU or finding" aria-label="Search records"></label><select id="filter" aria-label="Filter decision"><option value="all">All decisions</option><option value="create">Create</option><option value="update">Update</option><option value="keep">Keep</option><option value="blocked">Blocked</option></select></div>
+<div id="tableZone" class="table-zone"><p class="empty">Load both product CSVs to see your migration. The synthetic demo is available above.</p></div>
+<div class="table-foot"><span id="pageInfo">No records</span><div class="pager"><button id="prev" class="btn small" disabled>Previous</button><button id="next" class="btn small" disabled>Next</button></div></div>
+</section>
+<aside class="side-panel">
+<section class="card export-panel"><span class="kicker">03 / REVIEW &amp; EXPORT</span><h2>Staging outputs</h2><p>Existing products keep their target identity. Nothing is deleted or sent to a store.</p>
+<div class="section-rule"></div><h3>Fields to update</h3><label class="check"><input id="fieldName" type="checkbox" checked><span>Name<small>Existing simple &amp; variable products</small></span></label><label class="check"><input id="fieldPrice" type="checkbox" checked><span>Regular price<small>Nonblank, same currency only</small></span></label><label class="check"><input id="fieldStock" type="checkbox"><span>Stock quantity<small>Opt in; may change stock handling</small></span></label>
+<div class="section-rule"></div><h3>Review files</h3><div class="export-actions"><button id="reviewCsv" class="btn secondary full" disabled>↓ Decision report (.csv)</button><button id="issuesCsv" class="btn secondary full" disabled>↓ Findings (.csv)</button><button id="planJson" class="btn secondary full" disabled>↓ Plan (.json)</button></div>
+<div class="section-rule"></div><div id="exportState" class="export-state">Load two snapshots to prepare outputs.</div><label class="check ack"><input id="ack" type="checkbox" disabled><span>I reviewed both exports, confirmed the same currency, and will test candidate files on a backup/staging store first.</span></label>
+<div id="stageFiles" class="stage-files"></div></section>
+<section class="card note"><strong>Made for a safer move.</strong><p>Review output is always available. A blocking issue prevents staging CSVs. Candidate creations request draft status; verify target behavior before any real import.</p><p class="tiny">No payments, customers, orders, API keys or network calls.</p></section>
+</aside></div>
+<footer>WooMove Planner is an independent compatibility tool, not affiliated with WooCommerce. Original exports stay untouched. <span>MIT · offline</span></footer>
+</main>
+<dialog id="editor" class="editor"><form id="editForm" method="dialog"><div class="editor-head"><div><span class="kicker">ROW REVIEW</span><h2 id="editTitle">Edit source row</h2><p id="editMeta"></p></div><button id="closeEdit" class="icon-btn" type="button" aria-label="Close editor">×</button></div>
+<div class="edit-fields"><label>SKU<input id="editSku" maxlength="200" required></label><label>Product name<input id="editName" maxlength="500" required></label><label>Parent reference (source SKU or id:123)<input id="editParent" maxlength="200"></label><label>Regular price<input id="editRegular" maxlength="30" inputmode="decimal"></label><label>Sale price<input id="editSale" maxlength="30" inputmode="decimal"></label><label>Stock<input id="editStock" maxlength="20" inputmode="numeric"></label></div>
+<label class="mapping">Optional target SKU mapping<input id="editMapping" list="targetSkus" maxlength="200" placeholder="Exact target SKU"><datalist id="targetSkus"></datalist><small>A manual match retains the target SKU and target ID. Leave blank for automatic exact matching.</small></label>
+<div id="editIssues" class="edit-issues"></div><div id="editError" class="edit-error" role="alert"></div><div class="editor-actions"><button id="cancelEdit" type="button" class="btn secondary">Cancel</button><button id="applyEdit" type="submit" class="btn primary">Apply &amp; recheck</button></div></form></dialog>
+</body></html>

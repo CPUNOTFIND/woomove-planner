@@ -1,0 +1,8 @@
+ID,Type,SKU,Name,Parent,Regular price,Sale price,Stock,Attribute 1 name,Attribute 1 value(s),Attribute 1 visible,Attribute 1 global
+101,variable,BAG-100,Harbor canvas bag,,,,,Color,"Blue, Red",1,0
+102,variation,BAG-100-BLUE,Harbor canvas bag - Blue,id:101,26.00,,8,Color,Blue,1,0
+109,variation,BAG-100-RED,Harbor canvas bag - Red,BAG-100,26.00,,4,Color,Red,1,0
+103,simple,0007,Grid notebook,,12.50,,15,,,,
+104,variable,MUG-200,Morning mug,,,,,Color,"Black, White",1,0
+105,variation,MUG-200-BLACK,Morning mug - Black,id:104,16.50,,4,Color,Black,1,0
+106,simple,BOOK-101,Pocket guide,,9.90,,10,,,,
