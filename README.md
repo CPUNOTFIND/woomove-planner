@@ -1,5 +1,9 @@
 # WooMove Planner
 
+[**Try the live demo →**](https://cpunotfind.github.io/woomove-planner/) · [Download offline release](https://github.com/CPUNOTFIND/woomove-planner/releases/tag/v0.1.1)
+
+Try the fictional broken-import sample: inspect BAG-100-RED, change its parent to BAG-100, and recheck. Hosted demo uses samples and review reports only; download offline for real catalog files and staging candidates.
+
 **Move products, not mistakes.**
 
 A local, editable migration review workspace for moving WooCommerce product catalogs between stores. Compare two CSV exports, verify product and variation identities, and generate a staged candidate plan without connecting to either shop.
